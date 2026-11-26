@@ -1,8 +1,163 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Scientific Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#aa3bff">
+  <title>Multi-Mode Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+  <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <main class="app">
+    <header class="topbar">
+      <button class="menu-btn">☰</button>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-mode="standard">Standard</button>
+        <button class="nav-btn" data-mode="scientific">Scientific</button>
+        <button class="nav-btn" data-mode="graph">Graph</button>
+        <button class="nav-btn" data-mode="programmer">Programmer</button>
+        <button class="nav-btn" data-mode="converter">Converter</button>
+      </nav>
+      <button class="theme-btn" id="themeBtn">◐</button>
+      <button class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+      <nav class="history-nav">
+        <button class="nav-btn active" data-history="history">History</button>
+        <button class="nav-btn" data-history="archive">Archive</button>
+      </nav>
+      <div class="export-menu">
+  <button class="export-btn" id="exportBtn" title="Export history">⇩ Export</button>
+  <div class="export-dropdown" id="exportDropdown">
+    <button id="exportCSV">📊 Export CSV</button>
+    <button id="exportPDF">📄 Export PDF</button>
+  </div>
+</div>
+    </header>
+
+<section class="settings-panel" id="settingsPanel" hidden>
+  <div class="settings-heading">
+    <h2>Calculator Settings</h2>
+    <button id="closeSettings" title="Close settings">✕</button>
+  </div>
+
+  <div class="setting-item">
+    <div>
+      <strong>Sound Effects</strong>
+      <p>Enable or disable calculator sounds</p>
+    </div>
+    <button id="settingsSound">🔊 ON</button>
+  </div>
+
+  <div class="setting-item">
+    <div>
+      <strong>Theme</strong>
+      <p>Choose your calculator appearance</p>
+    </div>
+    <select id="settingsTheme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </div>
+
+  <div class="setting-item">
+    <div>
+      <strong>Angle Mode</strong>
+      <p>Choose degrees or radians</p>
+    </div>
+    <select id="settingsAngle">
+      <option value="DEG">Degrees</option>
+      <option value="RAD">Radians</option>
+    </select>
+  </div>
+
+  <div class="setting-item">
+    <div>
+      <strong>Clear History</strong>
+      <p>Delete all calculation history</p>
+    </div>
+    <button id="settingsClearHistory" class="settings-danger">
+      Clear
+    </button>
+  </div>
+
+  <div class="settings-about">
+    <h3>About</h3>
+    <p>Multi-Mode Scientific Calculator</p>
+    <p>Version 1.0.0</p>
+  </div>
+</section>
+
+
+    <section class="workspace">
+      <section class="calculator-section">
+        <div id="modeContainer"></div>
+      </section>
+
+      <aside class="history-section">
+        <div class="history-heading">
+  <h3 id="historyTitle">History</h3>
+  <div class="history-heading-actions">
+    <button id="statsBtn">📊 Stats</button>
+    <button id="clearHistory">Clear</button>
+  </div>
+</div>
+
+<div class="stats-panel" id="statsPanel" hidden>
+  <h3>Calculation Statistics</h3>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span>Total Calculations</span>
+      <strong id="statTotal">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Average Result</span>
+      <strong id="statAverage">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Highest Result</span>
+      <strong id="statHighest">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Lowest Result</span>
+      <strong id="statLowest">0</strong>
+    </div>
+  </div>
+
+  <div class="stat-recent" id="statRecent">
+    No calculations yet.
+  </div>
+</div>
+
+<div class="history-search">
+  <input
+    type="text"
+    id="historySearch"
+    placeholder="🔍 Search calculations..."
+    autocomplete="off"
+  >
+</div>
+
+<div class="history-list" id="historyList">
+          <p class="empty-history">Your calculations will appear here.</p>
+        </div>
+        <div class="history-footer">
+          <span id="historyCount">0 calculations</span>
+          <div class="history-actions">
+            <button id="saveHistory" title="Save history">▣</button>
+            <button id="shareHistory" title="Share history">⇧</button>
+            <button id="deleteHistory" title="Delete history">⌫</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
 </body>
 </html>
