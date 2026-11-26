@@ -24,7 +24,7 @@ function readStoredArray(key) {
 let history = readStoredArray("calculatorHistory");
 let archivedCalculations = readStoredArray("calculatorArchive");
 let currentHistoryView = "history";
-const API_BASE = "http://127.0.0.1:5000/api";
+const API_BASE = "https://scientific-calculator-backend-wg2e.onrender.com/api";
 let backendAvailable = false;
 
 const standardKeys = [
